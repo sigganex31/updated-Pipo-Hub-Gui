@@ -1,0 +1,52 @@
+-- =============================================================================
+--        PIPO HUB TITAN - EĞLENCE & TROLL PANELİ (V-PURE)
+-- =============================================================================
+
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local Players = game:GetService("Players")
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+-- [!] GUI OLUŞTURMA
+local ScreenGui = Instance.new("ScreenGui", PlayerGui)
+ScreenGui.Name = "PipoHubTitan"
+
+local Main = Instance.new("Frame", ScreenGui)
+Main.Name = "MainFrame"
+Main.Size = UDim2.new(0, 500, 0, 350) -- Devasa Dikdörtgen
+Main.Position = UDim2.new(0.5, -250, 0.5, -175)
+Main.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+Main.BorderSizePixel = 0
+Main.Active = true
+Main.Draggable = true
+Main.Visible = false
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 20)
+
+-- [!] TROLL/EĞLENCE SEKMELERİ İÇİN ALAN (Örnek Buton)
+local InfoLabel = Instance.new("TextLabel", Main)
+InfoLabel.Text = "PIPO HUB: TROLL & EĞLENCE"
+InfoLabel.Size = UDim2.new(1, 0, 0, 50)
+InfoLabel.BackgroundTransparency = 1
+InfoLabel.TextColor3 = Color3.new(1, 1, 1)
+InfoLabel.Font = Enum.Font.GothamBold
+
+-- [!] ANIMASYON (AÇILMA/KAPANMA)
+local function ToggleGui()
+    if not Main.Visible then
+        Main.Visible = true
+        Main.Size = UDim2.new(0, 0, 0, 0)
+        TweenService:Create(Main, TweenInfo.new(0.4, Enum.EasingStyle.Back), {Size = UDim2.new(0, 500, 0, 350)}):Play()
+    else
+        TweenService:Create(Main, TweenInfo.new(0.4, Enum.EasingStyle.Back), {Size = UDim2.new(0, 0, 0, 0)}):Play()
+        task.wait(0.4)
+        Main.Visible = false
+    end
+end
+
+-- [!] KISAYOL (F TUŞU)
+UserInputService.InputBegan:Connect(function(input, processed)
+    if not processed and input.KeyCode == Enum.KeyCode.F then
+        ToggleGui()
+    end
+end)
